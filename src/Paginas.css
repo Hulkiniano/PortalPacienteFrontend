@@ -1,0 +1,115 @@
+/* ===========================
+   LAYOUT DE PÁGINA GENÉRICA
+   =========================== */
+   .pagina-main {
+    flex: 1;
+    display: flex;
+    align-items: flex-start;      /* era center — aplastaba los formularios largos */
+    justify-content: center;
+    padding: 3rem 2rem;
+    background-color: #f0f4f8;
+    min-height: calc(100vh - 90px);
+  }
+  
+  /* Las páginas simples (Cuenta, Ayuda…) siguen centradas verticalmente */
+  .pagina-main--centrada {
+    align-items: center;
+  }
+  
+  /* ===========================
+     TARJETA CENTRAL
+     =========================== */
+  .pagina-contenido {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    background-color: #ffffff;
+    border: 1.5px solid #d0dce8;
+    border-radius: 16px;
+    padding: 3rem 3.5rem;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 4px 24px rgba(26, 111, 196, 0.10);
+    text-align: center;
+  }
+  
+  /* ===========================
+     ICONO
+     =========================== */
+  .pagina-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background-color: #e8f1fb;
+    color: #1a6fc4;
+    margin-bottom: 0.5rem;
+  }
+  
+  .pagina-icono svg {
+    width: 32px;
+    height: 32px;
+  }
+  
+  /* ===========================
+     TEXTOS
+     =========================== */
+  .pagina-titulo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a2332;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  
+  .pagina-descripcion {
+    font-size: 0.95rem;
+    color: #5a6a7e;
+    line-height: 1.6;
+    margin: 0;
+  }
+  
+  /* ===========================
+     BOTÓN VOLVER
+     =========================== */
+  .pagina-btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    background-color: transparent;
+    color: #1a6fc4;
+    border: 1.5px solid #1a6fc4;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.1s ease;
+  }
+  
+  .pagina-btn-volver svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.18s ease;
+  }
+  
+  .pagina-btn-volver:hover {
+    background-color: #1a6fc4;
+    color: #ffffff;
+  }
+  
+  .pagina-btn-volver:hover svg {
+    transform: translateX(-3px);
+  }
+  
+  .pagina-btn-volver:active {
+    transform: scale(0.97);
+  }

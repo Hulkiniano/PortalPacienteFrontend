@@ -1,0 +1,404 @@
+/* ===========================
+   MAIN
+   =========================== */
+   .citas-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    padding: 2.5rem 2rem;
+    background-color: #f0f4f8;
+    min-height: calc(100vh - 90px);
+  }
+  
+  /* ===========================
+     CONTENEDOR CENTRAL
+     =========================== */
+  .citas-contenedor {
+    width: 100%;
+    max-width: 720px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  /* ===========================
+     CABECERA
+     =========================== */
+  .citas-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .citas-titulo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #1a2332;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  
+  .citas-subtitulo {
+    font-size: 0.875rem;
+    color: #5a6a7e;
+    margin: 0;
+  }
+  
+  /* ===========================
+     ESTADO CARGANDO
+     =========================== */
+  .citas-estado-carga {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background-color: #ffffff;
+    border: 1.5px solid #d0dce8;
+    border-radius: 12px;
+    color: #5a6a7e;
+    font-size: 0.9rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  
+  .citas-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2.5px solid #d0dce8;
+    border-top-color: #1a6fc4;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: citas-girar 0.7s linear infinite;
+  }
+  
+  @keyframes citas-girar {
+    to { transform: rotate(360deg); }
+  }
+  
+  /* ===========================
+     TARJETA DE ERROR
+     =========================== */
+  .citas-error-tarjeta {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.25rem 1.5rem;
+    background-color: #fff5f5;
+    border: 1.5px solid #f5c0bc;
+    border-radius: 12px;
+    color: #c0392b;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  
+  .citas-error-tarjeta svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    stroke: #c0392b;
+  }
+  
+  .citas-error-tarjeta div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  
+  .citas-error-titulo {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  
+  .citas-error-desc {
+    font-size: 0.85rem;
+    color: #a93226;
+  }
+  
+  /* ===========================
+     LISTA DE CITAS
+     =========================== */
+  .citas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  /* ===========================
+     TARJETA CITA
+     =========================== */
+  .cita-tarjeta {
+    background-color: #ffffff;
+    border: 1.5px solid #d0dce8;
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition:
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  
+  .cita-tarjeta:hover {
+    border-color: #1a6fc4;
+    box-shadow: 0 4px 16px rgba(26, 111, 196, 0.10);
+  }
+  
+  .cita-tarjeta--expandida {
+    border-color: #1a6fc4;
+    box-shadow: 0 4px 20px rgba(26, 111, 196, 0.13);
+  }
+  
+  /* ===========================
+     CABECERA DE LA TARJETA
+     =========================== */
+  .cita-tarjeta-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  
+  .cita-tarjeta-izq {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex: 1;
+    min-width: 0;
+  }
+  
+  .cita-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background-color: #e8f1fb;
+    color: #1a6fc4;
+    flex-shrink: 0;
+  }
+  
+  .cita-icono svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .cita-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  
+  .cita-servicio {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #1a2332;
+  }
+  
+  .cita-fecha {
+    font-size: 0.82rem;
+    color: #1a6fc4;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+  
+  .cita-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8rem;
+    color: #5a6a7e;
+    flex-wrap: wrap;
+  }
+  
+  .cita-meta svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  
+  .cita-meta-sep {
+    color: #d0dce8;
+  }
+  
+  /* ===========================
+     CHEVRON
+     =========================== */
+  .cita-chevron {
+    color: #aab4c0;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, color 0.18s ease;
+  }
+  
+  .cita-chevron svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .cita-chevron--abierto {
+    transform: rotate(180deg);
+    color: #1a6fc4;
+  }
+  
+  /* ===========================
+     DETALLES EXPANDIDOS
+     =========================== */
+  .cita-detalles-separador {
+    height: 1px;
+    background-color: #e8f1fb;
+    margin: 0.9rem 0 1rem;
+  }
+  
+  .cita-detalles-cargando {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    color: #5a6a7e;
+    padding-bottom: 0.25rem;
+  }
+  
+  .cita-detalles-error {
+    font-size: 0.85rem;
+    color: #c0392b;
+    padding-bottom: 0.25rem;
+  }
+  
+  .cita-detalles-contenido {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  
+  .cita-detalle-fila {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  
+  .cita-detalle-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #5a6a7e;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  .cita-detalle-valor {
+    font-size: 0.9rem;
+    color: #1a2332;
+    line-height: 1.5;
+  }
+  
+  /* ===========================
+     VER MÁS
+     =========================== */
+  .citas-ver-mas-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.25rem;
+  }
+  
+  .citas-btn-ver-mas {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1.5rem;
+    background-color: transparent;
+    color: #1a6fc4;
+    border: 1.5px solid #1a6fc4;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      transform 0.1s ease;
+  }
+  
+  .citas-btn-ver-mas svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.18s ease;
+  }
+  
+  .citas-btn-ver-mas:hover {
+    background-color: #1a6fc4;
+    color: #ffffff;
+  }
+  
+  .citas-btn-ver-mas:hover svg {
+    transform: translateY(2px);
+  }
+  
+  .citas-btn-ver-mas:active {
+    transform: scale(0.97);
+  }
+  
+  /* ===========================
+     TÍTULO SECCIÓN HISTORIAL
+     =========================== */
+  .citas-seccion-titulo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #5a6a7e;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+  }
+  
+  .citas-seccion-titulo::before,
+  .citas-seccion-titulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: #d0dce8;
+  }
+  
+  /* ===========================
+     CITAS VACÍAS
+     =========================== */
+  .citas-vacias {
+    padding: 1.5rem;
+    text-align: center;
+    color: #5a6a7e;
+    font-size: 0.9rem;
+    background-color: #ffffff;
+    border: 1.5px solid #d0dce8;
+    border-radius: 12px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+  
+  /* ===========================
+     BOTÓN VOLVER
+     =========================== */
+  .citas-volver-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+  
+  /* ===========================
+     RESPONSIVE
+     =========================== */
+  @media (max-width: 560px) {
+    .citas-main {
+      padding: 1.5rem 1rem;
+    }
+  
+    .cita-meta {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+    }
+  
+    .cita-meta-sep {
+      display: none;
+    }
+  }

@@ -1,0 +1,233 @@
+/* ===========================
+   WRAPPER
+   =========================== */
+.home-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f0f4f8;
+}
+
+/* ===========================
+   MAIN
+   =========================== */
+.home-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(90px + 2.5rem) 2rem 2.5rem;
+}
+
+.home-estado {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #5a6a7e;
+  margin-bottom: 1rem;
+}
+
+.home-error {
+  color: #c0392b;
+}
+
+/* ===========================
+   GRID DE TARJETAS
+   =========================== */
+.home-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 820px;
+  height: calc(100vh - 90px - 5rem);
+  max-height: 560px;
+}
+
+/* ===========================
+   TARJETA
+   =========================== */
+.home-tarjeta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.75rem 1.75rem 1.5rem;
+  background-color: #ffffff;
+  border: 1.5px solid #d0dce8;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  box-shadow: 0 2px 12px rgba(26, 111, 196, 0.07);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    border-color 0.18s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Línea de acento superior */
+.home-tarjeta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--tarjeta-color), #a8d0ee);
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.home-tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(26, 111, 196, 0.14);
+  border-color: var(--tarjeta-color);
+}
+
+.home-tarjeta:hover::before {
+  opacity: 1;
+}
+
+.home-tarjeta:active {
+  transform: translateY(-1px);
+}
+
+/* ===========================
+   ICONO
+   =========================== */
+.home-tarjeta-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--tarjeta-light);
+  color: var(--tarjeta-color);
+  margin-bottom: 0.75rem;
+  transition: background-color 0.18s ease;
+}
+
+.home-tarjeta-icono svg {
+  width: 26px;
+  height: 26px;
+}
+
+/* ===========================
+   TEXTO
+   =========================== */
+.home-tarjeta-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.home-tarjeta-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a2332;
+  letter-spacing: -0.01em;
+}
+
+.home-tarjeta-desc {
+  font-size: 0.85rem;
+  color: #5a6a7e;
+  line-height: 1.4;
+}
+
+/* ===========================
+   FLECHA
+   =========================== */
+.home-tarjeta-flecha {
+  align-self: flex-end;
+  color: #d0dce8;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.home-tarjeta-flecha svg {
+  width: 18px;
+  height: 18px;
+}
+
+.home-tarjeta:hover .home-tarjeta-flecha {
+  color: var(--tarjeta-color);
+  transform: translateX(3px);
+}
+
+/* ===========================
+   RESPONSIVE TABLET
+   =========================== */
+@media (max-width: 768px) {
+  .home-main {
+    padding: calc(90px + 1.5rem) 1.25rem 1.5rem;
+    justify-content: flex-start;
+  }
+
+  .home-grid {
+    height: auto;
+    max-height: none;
+    gap: 1rem;
+  }
+
+  .home-tarjeta {
+    padding: 1.25rem 1.25rem 1rem;
+  }
+
+  .home-tarjeta-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+  }
+
+  .home-tarjeta-icono svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* ===========================
+   RESPONSIVE MÓVIL
+   =========================== */
+@media (max-width: 560px) {
+  .home-main {
+    padding: calc(64px + 1.25rem) 1rem 1.25rem;
+    justify-content: flex-start;
+  }
+
+  .home-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    max-height: none;
+    gap: 0.75rem;
+  }
+
+  .home-tarjeta {
+    flex-direction: row;
+    align-items: center;
+    padding: 1rem 1rem;
+    gap: 1rem;
+  }
+
+  .home-tarjeta-icono {
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .home-tarjeta-texto {
+    flex: 1;
+  }
+
+  .home-tarjeta-titulo {
+    font-size: 1rem;
+  }
+
+  .home-tarjeta-flecha {
+    align-self: center;
+    flex-shrink: 0;
+  }
+}

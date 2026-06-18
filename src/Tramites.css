@@ -1,0 +1,278 @@
+/* ===========================
+   MAIN
+   =========================== */
+.tramites-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 2rem;
+  background-color: #f0f4f8;
+  min-height: calc(100vh - 90px);
+}
+
+/* ===========================
+   CONTENEDOR
+   =========================== */
+.tramites-contenedor {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ===========================
+   CABECERA
+   =========================== */
+.tramites-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.tramites-titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1a2332;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.tramites-subtitulo {
+  font-size: 0.875rem;
+  color: #5a6a7e;
+  margin: 0;
+}
+
+/* ===========================
+   LISTA
+   =========================== */
+.tramites-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ===========================
+   GRUPO (fila + submenú)
+   =========================== */
+.tramites-grupo {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid #d0dce8;
+  background-color: #ffffff;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tramites-grupo:has(.tramites-fila--activa) {
+  border-color: #1a6fc4;
+  box-shadow: 0 4px 20px rgba(26, 111, 196, 0.13);
+}
+
+/* ===========================
+   FILA PRINCIPAL
+   =========================== */
+.tramites-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.tramites-fila:hover {
+  background-color: #f0f4f8;
+}
+
+.tramites-fila--activa {
+  background-color: #d9e8f7;
+}
+
+.tramites-fila--activa .tramites-label {
+  color: #1a5fa8;
+}
+
+.tramites-fila-izq {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.tramites-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: #e8f1fb;
+  color: #1a6fc4;
+  flex-shrink: 0;
+}
+
+.tramites-icono svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tramites-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1a2332;
+  transition: color 0.15s ease;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.tramites-chevron {
+  color: #aab4c0;
+  transition: transform 0.2s ease, color 0.18s ease;
+  flex-shrink: 0;
+  margin-left: 0.5rem;
+}
+
+.tramites-chevron svg {
+  width: 18px;
+  height: 18px;
+}
+
+.tramites-chevron--abierto {
+  transform: rotate(180deg);
+  color: #1a6fc4;
+}
+
+/* ===========================
+   SUBMENÚ
+   =========================== */
+.tramites-submenu {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #e8f1fb;
+  background-color: #f7fafd;
+}
+
+.tramites-submenu-fila {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem 0.85rem 1.5rem;
+  background-color: transparent;
+  border: none;
+  border-top: 1px solid #e8f1fb;
+  cursor: pointer;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.tramites-submenu-fila:first-child {
+  border-top: none;
+}
+
+.tramites-submenu-fila:hover {
+  background-color: #e8f1fb;
+}
+
+.tramites-submenu-fila:hover .tramites-submenu-flecha {
+  color: #1a6fc4;
+  transform: translateX(3px);
+}
+
+.tramites-submenu-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #e8f1fb;
+  color: #1a6fc4;
+  flex-shrink: 0;
+}
+
+.tramites-submenu-icono svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tramites-submenu-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1a2332;
+  flex: 1;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.tramites-submenu-flecha {
+  color: #d0dce8;
+  flex-shrink: 0;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.tramites-submenu-flecha svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ===========================
+   BOTÓN VOLVER
+   =========================== */
+.tramites-volver-wrapper {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 0.25rem;
+}
+
+/* ===========================
+   RESPONSIVE MÓVIL
+   =========================== */
+@media (max-width: 576px) {
+  .tramites-main {
+    padding: calc(64px + 1.25rem) 1rem 1.5rem;
+    min-height: calc(100vh - 64px);
+  }
+
+  .tramites-titulo {
+    font-size: 1.2rem;
+  }
+
+  .tramites-fila {
+    padding: 0.85rem 1rem;
+  }
+
+  /* Icono ligeramente más pequeño en móvil */
+  .tramites-icono {
+    width: 36px;
+    height: 36px;
+  }
+
+  .tramites-icono svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .tramites-label {
+    font-size: 0.9rem;
+  }
+
+  .tramites-submenu-fila {
+    padding: 0.75rem 1rem 0.75rem 1.25rem;
+    gap: 0.6rem;
+  }
+
+  /* Texto largo de SOPLAR se ajusta correctamente */
+  .tramites-submenu-label {
+    font-size: 0.82rem;
+  }
+}

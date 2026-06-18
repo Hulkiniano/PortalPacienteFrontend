@@ -1,0 +1,309 @@
+/* ===========================
+   VARIABLES
+   =========================== */
+   :root {
+    --color-primary: #ffffff;
+    --color-secondary: #1a6fc4;
+    --color-secondary-hover: #155da0;
+    --color-secondary-light: #e8f1fb;
+    --color-text-main: #1a2332;
+    --color-text-muted: #5a6a7e;
+    --color-border: #d0dce8;
+    --color-shadow: rgba(26, 111, 196, 0.10);
+  }
+   
+  /* ===========================
+     RESET GLOBAL
+     =========================== */
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+   
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #f0f4f8;
+  }
+   
+  /* ===========================
+     CABECERA
+     =========================== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+      90deg,
+      #ffffff 0%,
+      #a8d0ee 30%,
+      #2e8dd4 60%,
+      #1a6fc4 100%
+    );
+    border-bottom: 1.5px solid var(--color-border);
+    height: 90px;
+    padding: 0 2.5rem;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px var(--color-shadow);
+  }
+   
+  /* ===========================
+     IZQUIERDA: Logo
+     =========================== */
+  .header-left {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+   
+  .header-logo {
+    height: 52px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 6px;
+  }
+   
+  /* ===========================
+     TÍTULO (centrado absolutamente)
+     =========================== */
+  .header-title {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.01em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+   
+  /* ===========================
+     DERECHA: Botones
+     =========================== */
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+    justify-content: flex-end;
+  }
+   
+  /* ===========================
+     BOTONES ICONO
+     =========================== */
+  .header-icon-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.8rem;
+    border: 1.5px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-primary);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease,
+      border-color 0.18s ease,
+      transform 0.1s ease;
+  }
+   
+  .header-icon-btn:hover {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+   
+  .header-icon-btn:active {
+    transform: scale(0.96);
+  }
+   
+  .header-icon-btn .icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+   
+  /* Wrapper relativo para posicionar el desplegable */
+  .header-menu-wrapper {
+    position: relative;
+  }
+   
+  /* Botón activo (menú abierto) */
+  .header-icon-btn.activo {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary);
+    border-color: var(--color-secondary);
+  }
+   
+  /* ===========================
+     MENÚ DESPLEGABLE
+     =========================== */
+  .header-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    background-color: var(--color-primary);
+    border: 1.5px solid var(--color-border);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(26, 111, 196, 0.13);
+    min-width: 190px;
+    z-index: 200;
+    overflow: hidden;
+    animation: fadeDown 0.15s ease;
+  }
+   
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+   
+  /* ===========================
+     ÍTEMS DEL MENÚ
+     =========================== */
+  .header-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border: none;
+    background: none;
+    color: var(--color-text-main);
+    font-size: 0.9rem;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+    text-align: left;
+  }
+   
+  .header-dropdown-item:hover {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary);
+  }
+   
+  .header-dropdown-item + .header-dropdown-item {
+    border-top: 1px solid var(--color-border);
+  }
+   
+  /* Ítem activo (página actual) */
+  .header-dropdown-item.activo {
+    background-color: var(--color-secondary-light);
+    color: var(--color-secondary);
+    font-weight: 600;
+  }
+   
+  /* Botón Chat con acento de color */
+  .header-dropdown-item--chat {
+    color: var(--color-secondary);
+    font-weight: 600;
+  }
+   
+  .header-dropdown-item--chat:hover {
+    background-color: var(--color-secondary);
+    color: #ffffff;
+  }
+   
+  .header-dropdown-item--chat:hover .dropdown-icon {
+    stroke: #ffffff;
+  }
+   
+  .header-dropdown-item--chat.activo {
+    background-color: var(--color-secondary);
+    color: #ffffff;
+  }
+   
+  .header-dropdown-item--chat.activo .dropdown-icon {
+    stroke: #ffffff;
+  }
+   
+  /* ===========================
+     ICONO DESPLEGABLE
+     =========================== */
+  .dropdown-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+  }
+   
+  /* ===========================
+     NOMBRE DE USUARIO
+     =========================== */
+  .header-username {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-main);
+    white-space: nowrap;
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+   
+  /* ===========================
+     BOTÓN LOGOUT
+     =========================== */
+  .header-logout-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+   
+  .header-logout-btn:hover {
+    color: #c0392b;
+    border-color: #f0bdb9;
+    background-color: #fdf1f0;
+  }
+   
+  .btn-text {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+   
+  /* ===========================
+     RESPONSIVE MÓVIL
+     =========================== */
+  @media (max-width: 576px) {
+    .header {
+      height: 64px;
+      padding: 0 1rem;
+    }
+   
+    .header-logo {
+      height: 36px;
+    }
+   
+    /* El título abandona el absolute para no solaparse con los botones */
+    .header-title {
+      position: static;
+      transform: none;
+      font-size: 1rem;
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 0.5rem;
+      pointer-events: none;
+    }
+   
+    .header-icon-btn {
+      padding: 0.4rem 0.5rem;
+    }
+   
+    .header-right {
+      gap: 0.35rem;
+    }
+   
+    /* El dropdown en móvil no se sale de pantalla */
+    .header-dropdown {
+      right: 0;
+      min-width: 170px;
+    }
+  }
